@@ -5,7 +5,7 @@ from app.schemas.message import (
     MessageResponse, ConversationResponse
 )
 from app.models.message import MessageModel
-from app.socket.manager import socket_manager
+from app.websocket.manager import socket_manager
 from app.core.security import get_current_user
 from app.core.logging import logger
 

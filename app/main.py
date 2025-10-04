@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.database import connect_to_mongo, close_mongo_connection
 from app.core.redis_client import connect_to_redis, close_redis_connection
 from app.api.v1.api import api_router
-from app.socket.manager import socket_manager
+from app.websocket.manager import socket_manager
 from app.middleware.current_week import CurrentWeekMiddleware
 from app.core.logging import logger
 

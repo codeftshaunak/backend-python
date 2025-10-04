@@ -1,8 +1,7 @@
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
-from datetime import datetime, timezone
-import pytz
+from datetime import datetime, timezone, timedelta
 
 class CurrentWeekMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
@@ -14,8 +13,8 @@ class CurrentWeekMiddleware(BaseHTTPMiddleware):
         if utc_now.weekday() == 6:  # Sunday
             days_since_sunday = 0
 
-        week_start = utc_now.replace(hour=0, minute=0, second=0, microsecond=0) - timezone.timedelta(days=days_since_sunday)
-        week_end = week_start + timezone.timedelta(days=6, hours=23, minutes=59, seconds=59)
+        week_start = utc_now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days_since_sunday)
+        week_end = week_start + timedelta(days=6, hours=23, minutes=59, seconds=59)
 
         request.state.current_week_start = week_start
         request.state.current_week_end = week_end

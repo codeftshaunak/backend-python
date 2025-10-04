@@ -1,8 +1,8 @@
 import socketio
 from typing import Dict, Set
 from app.core.logging import logger
-from app.socket.handlers.chat import ChatHandler
-from app.socket.handlers.notifications import NotificationHandler
+from app.websocket.handlers.chat import ChatHandler
+from app.websocket.handlers.notifications import NotificationHandler
 
 class SocketManager:
     def __init__(self):
@@ -60,7 +60,7 @@ class SocketManager:
                 self.user_sockets[sid] = user_id
 
                 # Save to database (similar to Node.js version)
-                from app.models.socket import SocketModel
+                from app.models.socket_connection import SocketModel
                 await SocketModel.create_or_update_socket(sid, user_id)
 
                 logger.info(f"User {user_id} connected with socket {sid}")
@@ -79,7 +79,7 @@ class SocketManager:
                 self.user_sockets.pop(sid, None)
 
                 # Update database
-                from app.models.socket import SocketModel
+                from app.models.socket_connection import SocketModel
                 await SocketModel.deactivate_socket(sid)
 
                 logger.info(f"User {user_id} disconnected from socket {sid}")
