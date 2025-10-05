@@ -13,7 +13,7 @@ async def get_database():
 
 async def connect_to_mongo():
     try:
-        db.client = AsyncIOMotorClient(settings.MONGODB_URL)
+        db.client = AsyncIOMotorClient(settings.mongodb_url)
         db.database = db.client[settings.DATABASE_NAME]
 
         # Test connection

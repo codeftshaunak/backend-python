@@ -12,7 +12,7 @@ async def get_redis():
 
 async def connect_to_redis():
     try:
-        redis_client.client = redis.from_url(settings.REDIS_URL)
+        redis_client.client = redis.from_url(settings.redis_url)
 
         # Test connection
         await redis_client.client.ping()
